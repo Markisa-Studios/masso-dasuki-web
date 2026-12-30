@@ -1,0 +1,30 @@
+---
+interface Props {
+  animated?: boolean;
+  class?: string;
+}
+
+const { animated = true, class: className = '' } = Astro.props;
+const parts = [
+  ...'MASSO'.split('').map((letter) => ({ letter, dot: false })),
+  { letter: '.', dot: true },
+  ...'DASUKI'.split('').map((letter) => ({ letter, dot: false })),
+];
+---
+
+<a
+  href="/"
+  class:list={['wordmark', className]}
+  aria-label="MASSODASUKI — Home"
+  data-wordmark
+>
+  {parts.map((part, index) => (
+    <span
+      class:list={[animated && 'wordmark-letter', part.dot && 'wordmark__dot']}
+      style={animated ? `--i: ${index}` : undefined}
+      aria-hidden="true"
+    >
+      {part.letter}
+    </span>
+  ))}
+</a>

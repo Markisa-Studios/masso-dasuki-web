@@ -1,0 +1,43 @@
+---
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  body?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const {
+  eyebrow = 'Start a conversation',
+  title = 'Let’s discuss your project.',
+  body = 'Share the business problem, the systems involved and what a successful outcome looks like. Every engagement is scoped individually — no fixed ceilings, no generic packages.',
+  primaryLabel = 'Let’s Discuss Your Project',
+  primaryHref = '/contact/',
+  secondaryLabel = 'Explore Services',
+  secondaryHref = '/services/',
+} = Astro.props;
+---
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band gradient-frame reveal">
+      <div class="cta-band__inner">
+        <div>
+          <div class="eyebrow">{eyebrow}</div>
+          <h2 set:html={title} />
+          <p>{body}</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={primaryHref} data-magnetic="true">
+            {primaryLabel} <span class="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn--secondary" href={secondaryHref}>
+            {secondaryLabel} <span class="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

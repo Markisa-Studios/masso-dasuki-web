@@ -1,0 +1,45 @@
+---
+import type { Service } from '../config/services';
+import { startingPriceLabel } from '../config/services';
+
+interface Props {
+  service: Service;
+  index?: number;
+}
+
+const { service, index = 0 } = Astro.props;
+const keyDeliverables = service.deliverables.slice(0, 3);
+---
+
+<article class="pricing-card reveal" style={`--i: ${index}`} data-spotlight>
+  <span class="panel__index">{service.number} / Service</span>
+  <h3 class="pricing-card__name">{service.name}</h3>
+  <p class="pricing-card__desc">{service.summary}</p>
+
+  <div class="pricing-card__price">
+    <span class="price-tag price-tag--lg">{startingPriceLabel(service)}</span>
+    <small>Entry point · Scoped individually</small>
+  </div>
+
+  <div class="pricing-card__group">
+    <div class="pricing-card__label">Key deliverables</div>
+    <ul class="list-check">
+      {keyDeliverables.map((item) => <li>{item}</li>)}
+    </ul>
+  </div>
+
+  <div class="pricing-card__group">
+    <div class="pricing-card__label">Suitable for</div>
+    <p style="font-size:0.9rem">{service.suitableFor.slice(0, 2).join(' · ')}</p>
+  </div>
+
+  <div class="pricing-card__foot">
+    <a
+      class="btn btn--secondary"
+      href={`/contact/?service=${service.slug}`}
+      data-magnetic="true"
+    >
+      Discuss Your Project <span class="btn__arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</article>

@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { PRICING_DISCLAIMER } from '../config/services';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title="Contact | Let’s Discuss Your Project | MASSODASUKI"
+  description="Enquire about backend engineering, AI automation, business systems, legacy modernisation, API integration or custom software with MASSODASUKI."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact/' }]}
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <div class="eyebrow">Contact</div>
+      <h1>Tell me what needs<br /><span class="accent">to work better.</span></h1>
+      <p class="lead">
+        Share the business problem, the systems involved and the outcome you are aiming for. Every enquiry is read directly by the engineer who would do the work.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid--aside">
+      <div class="stack reveal">
+        <div>
+          <div class="eyebrow">Direct channels</div>
+          <h2 class="section-heading reveal-mask">Start a conversation.</h2>
+          <p class="lead" style="font-size:1rem">
+            Email is the most reliable way to share requirements, documents and context.
+          </p>
+        </div>
+
+        <div class="panel panel--subtle">
+          <div class="pricing-card__label">Email</div>
+          <a class="text-link" href={`mailto:${site.contactEmail}`}>
+            {site.contactEmail} <span aria-hidden="true">↗</span>
+          </a>
+          {site.linkedin && (
+            <>
+              <div class="divider"></div>
+              <div class="pricing-card__label">LinkedIn</div>
+              <a class="text-link" href={site.linkedin.href} target="_blank" rel="noopener noreferrer">
+                Connect on LinkedIn <span aria-hidden="true">↗</span>
+              </a>
+            </>
+          )}
+          {site.whatsapp && (
+            <>
+              <div class="divider"></div>
+              <div class="pricing-card__label">WhatsApp</div>
+              <a class="text-link" href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">
+                {site.whatsapp.handle} <span aria-hidden="true">↗</span>
+              </a>
+            </>
+          )}
+        </div>
+
+        <div class="panel panel--subtle">
+          <div class="pricing-card__label">Helpful details</div>
+          <ul class="list-check">
+            <li>The business problem and desired outcome</li>
+            <li>Current systems, tools and integrations involved</li>
+            <li>Expected users, roles and data sensitivity</li>
+            <li>Indicative budget and target timeline, if known</li>
+          </ul>
+        </div>
+
+        <div class="panel panel--subtle">
+          <div class="pricing-card__label">Commercial note</div>
+          <p style="font-size:0.92rem">{PRICING_DISCLAIMER}</p>
+        </div>
+      </div>
+
+      <div class="reveal" style="--i: 1">
+        <div class="eyebrow" style="margin-bottom:18px">Project enquiry</div>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-top reveal">
+        <div>
+          <div class="eyebrow">What happens next</div>
+          <h2 class="section-heading reveal-mask">A direct, practical<br /><em>first exchange.</em></h2>
+        </div>
+      </div>
+      <div class="grid grid--3 stagger">
+        {[
+          { n: '01', t: 'Review', d: 'I read the details and check whether the problem is a good fit for the services offered.' },
+          { n: '02', t: 'Clarification', d: 'A focused discussion to pin down scope, constraints, integrations and success criteria.' },
+          { n: '03', t: 'Written proposal', d: 'A quotation with a clear starting point, deliverables, assumptions, exclusions and milestones.' },
+        ].map((item, index) => (
+          <article class="step reveal" style={`--i: ${index}`}>
+            <span class="step__num">{item.n}</span>
+            <h3>{item.t}</h3>
+            <p>{item.d}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

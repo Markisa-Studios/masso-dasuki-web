@@ -1,0 +1,187 @@
+---
+import '../styles/global.css';
+import Wordmark from '../components/Wordmark.astro';
+import { absoluteUrl, site } from '../config/site';
+import { buildSeo, breadcrumbSchema, personSchema, websiteSchema } from '../config/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article' | 'profile';
+  publishedTime?: string;
+  noindex?: boolean;
+  breadcrumbs?: ReadonlyArray<{ name: string; path: string }>;
+  schema?: Record<string, unknown> | ReadonlyArray<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  image,
+  type,
+  publishedTime,
+  noindex = false,
+  breadcrumbs,
+  schema,
+} = Astro.props;
+
+const canonical = absoluteUrl(Astro.url.pathname);
+const seo = buildSeo(
+  { title, description, canonical, image, type, publishedTime, noindex },
+  canonical,
+);
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(href);
+
+const schemas = [
+  personSchema,
+  websiteSchema,
+  ...(breadcrumbs?.length ? [breadcrumbSchema(breadcrumbs)] : []),
+  ...(schema ? (Array.isArray(schema) ? schema : [schema]) : []),
+];
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#070c09" />
+  <script is:inline>document.documentElement.classList.add('js');</script>
+  <title>{seo.title}</title>
+  <meta name="description" content={seo.description} />
+  <link rel="canonical" href={seo.canonical} />
+  {seo.noindex && <meta name="robots" content="noindex, follow" />}
+
+  <meta property="og:type" content={seo.ogType} />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:locale" content={site.locale} />
+  <meta property="og:title" content={seo.ogTitle} />
+  <meta property="og:description" content={seo.ogDescription} />
+  <meta property="og:url" content={seo.canonical} />
+  <meta property="og:image" content={seo.ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={`${site.name} — ${site.tagline}`} />
+  {seo.publishedTime && <meta property="article:published_time" content={seo.publishedTime} />}
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={seo.twitterTitle} />
+  <meta name="twitter:description" content={seo.twitterDescription} />
+  <meta name="twitter:image" content={seo.twitterImage} />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+  />
+
+  {schemas.map((item) => (
+    <script type="application/ld+json" set:html={JSON.stringify(item)} />
+  ))}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="nav-wrap" id="top">
+    <div class="container nav">
+      <Wordmark />
+
+      <nav class="nav__links" aria-label="Main navigation">
+        {site.nav.map((item) => (
+          <a
+            class="nav__link"
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >{item.label}</a>
+        ))}
+      </nav>
+
+      <div class="nav__actions">
+        <a class="btn btn--primary nav__cta" href="/contact/" data-magnetic="true">
+          Let’s Discuss Your Project <span class="btn__arrow" aria-hidden="true">↗</span>
+        </a>
+        <button
+          class="nav__toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-navigation"
+          aria-label="Open navigation menu"
+        >
+          <span class="nav__toggle-bars" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav__drawer" id="mobile-navigation" data-nav-drawer aria-label="Mobile navigation">
+      <div class="container nav__drawer-inner">
+        {site.nav.map((item) => (
+          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+        ))}
+        <a href="/case-studies/">Case Studies</a>
+        <a href="/contact/">Contact</a>
+        <a class="btn btn--primary" href="/contact/">
+          Let’s Discuss Your Project <span class="btn__arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main"><slot /></main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <Wordmark animated={false} />
+          <p>{site.promise}</p>
+          <p style="margin-top:20px">
+            <a class="text-link" href={`mailto:${site.contactEmail}`}>
+              {site.contactEmail} <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+          {(site.linkedin || site.whatsapp) && (
+            <div class="chips" style="margin-top:18px">
+              {site.linkedin && (
+                <a class="chip" href={site.linkedin.href} target="_blank" rel="noopener noreferrer">
+                  LinkedIn ↗
+                </a>
+              )}
+              {site.whatsapp && (
+                <a class="chip" href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">
+                  WhatsApp ↗
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+
+        {site.footerNav.map((group) => (
+          <div>
+            <div class="footer__heading">{group.heading}</div>
+            <div class="footer__links">
+              {group.links.map((link) => <a href={link.href}>{link.label}</a>)}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="footer__bottom">
+        <span>© {new Date().getFullYear()} {site.name} · Independent Technology Consultant</span>
+        <span>Starting-from pricing · Every engagement scoped individually</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    import '../scripts/motion';
+  </script>
+</body>
+</html>

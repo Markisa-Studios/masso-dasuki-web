@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { ARTICLES } from '../../config/articles';
+---
+
+<BaseLayout
+  title="Writing | Technical Insights | MASSODASUKI"
+  description="Practical technical writing on backend engineering, reliable API integrations, AI automation and software modernisation by MASSODASUKI."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Writing', path: '/writing/' }]}
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <div class="eyebrow">Writing</div>
+      <h1>Notes from<br /><span class="accent">the engineering work.</span></h1>
+      <p class="lead">
+        Practical notes on backend architecture, API reliability, automation and engineering judgement — written for people who need to make technical decisions with real operational consequences.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-top reveal">
+        <div>
+          <div class="eyebrow">Articles</div>
+          <h2 class="section-heading reveal-mask">Short, focused,<br /><em>practical reading.</em></h2>
+        </div>
+        <span class="mono dim" style="font-size:0.74rem">{ARTICLES.length} published notes</span>
+      </div>
+
+      <div class="grid grid--2 stagger">
+        {ARTICLES.map((article, index) => (
+          <a class="service-card reveal" href={`/writing/${article.slug}/`} style={`--i: ${index}`} data-spotlight>
+            <div class="service-card__head">
+              <span class="chip">{article.category}</span>
+              <span class="mono dim" style="font-size:0.72rem">{article.readingTime}</span>
+            </div>
+            <h3 class="service-card__title">{article.title}</h3>
+            <p class="service-card__summary">{article.description}</p>
+            <div class="divider"></div>
+            <div class="service-card__foot">
+              <time class="mono dim" style="font-size:0.72rem" datetime={article.datePublished}>{article.datePublished}</time>
+              <span class="text-link">Read article <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Technical discussion"
+    title="Have a specific engineering question?"
+    body="Writing covers general principles. For a question about your own systems, a direct conversation is usually more useful."
+  />
+</BaseLayout>

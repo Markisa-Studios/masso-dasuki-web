@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { ENGINEERING_PRINCIPLES, EXPERTISE_GROUPS } from '../config/expertise';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title="About | MASSODASUKI"
+  description="About Massolihen Dasuki — independent technology consultant and software engineer in Malaysia. Engineering philosophy, technical background and approach to business problems."
+  breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'About', path: '/about/' }]}
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <div class="eyebrow">About</div>
+      <h1>Independent by design.<br /><span class="accent">Engineering first.</span></h1>
+      <p class="lead">
+        {site.name} is the independent professional brand of {site.legalName} — a Malaysian software engineer working directly with businesses on backend systems, integrations, automation and custom software.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid--aside">
+      <div class="reveal">
+        <div class="eyebrow">Professional introduction</div>
+        <h2 class="section-heading reveal-mask">Direct engineering,<br />clear accountability.</h2>
+      </div>
+      <div class="prose reveal" style="--i: 1">
+        <p class="lead">
+          I work with businesses, startups, SMEs and enterprise teams that need software to be dependable, maintainable and genuinely aligned with how they operate.
+        </p>
+        <p>
+          My background is in software engineering with approximately nine years of professional experience and a Master's degree. The work has spanned backend and fullstack application development, enterprise and business applications, and system integration.
+        </p>
+        <p>
+          {site.name} operates independently. It is not a marketplace, a template agency or a layered consultancy. When you discuss a project, you speak with the engineer responsible for designing and building it.
+        </p>
+        <p>
+          I publish only substantiated claims. Professional history, client names, results and case studies are shared only where they can be verified and disclosed with permission.
+        </p>
+        <div class="btn-row" style="margin-top:28px">
+          <a class="btn btn--secondary" href="/experience/">Explore experience <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          <a class="text-link" href="/contact/">Start a conversation <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="section-rule reveal"></div></div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-top reveal">
+        <div>
+          <div class="eyebrow">Technical background</div>
+          <h2 class="section-heading reveal-mask">Depth where systems<br /><em>actually break.</em></h2>
+          <p class="lead">Most operational risk sits in data integrity, service boundaries, integrations and the long-term cost of change. That is where the focus is.</p>
+        </div>
+      </div>
+      <div class="grid grid--3 stagger">
+        {EXPERTISE_GROUPS.map((group, index) => (
+          <article class="panel panel--subtle reveal" style={`--i: ${index}`}>
+            <span class="panel__index">0{index + 1}</span>
+            <h3>{group.title}</h3>
+            <p>{group.note}</p>
+            <div class="divider"></div>
+            <div class="chips">
+              {group.items.map((item) => <span class="chip">{item}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-top reveal">
+        <div>
+          <div class="eyebrow">Engineering philosophy</div>
+          <h2 class="section-heading reveal-mask">Practical decisions,<br />documented clearly.</h2>
+        </div>
+      </div>
+      <div class="grid grid--2 stagger">
+        {ENGINEERING_PRINCIPLES.map((principle, index) => (
+          <article class="panel panel--lift reveal" style={`--i: ${index}`} data-spotlight>
+            <span class="step__num">{principle.number}</span>
+            <h3>{principle.title}</h3>
+            <p>{principle.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bordered">
+    <div class="container grid grid--aside">
+      <div class="reveal">
+        <div class="eyebrow">Personal positioning</div>
+        <h2 class="section-heading reveal-mask">A partner for serious<br /><em>technical work.</em></h2>
+      </div>
+      <div class="prose reveal" style="--i: 1">
+        <p class="lead">
+          The right engagement is not always the largest one. It is the one where the problem is real, the scope is honest and the resulting system remains an asset to the business.
+        </p>
+        <p>
+          Projects are assessed individually and quoted from a clearly labelled starting price. That means the conversation can begin early, before every requirement is finalised, without pretending that complex engineering fits into a rigid package.
+        </p>
+        <p>
+          If your requirement involves backend engineering, AI automation, business systems, legacy modernisation, API integration or custom software, let's discuss what needs to work better.
+        </p>
+        <div class="btn-row" style="margin-top:28px">
+          <a class="btn btn--secondary" href="/contact/" data-magnetic="true">
+            Let’s Discuss Your Project <span class="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn--secondary" href="/services/">Explore Services <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Next step"
+    title="Bring me the problem, not a spec."
+    body="A focused conversation is enough to establish whether there is a sensible first scope. Every engagement is quoted individually from a starting price."
+  />
+</BaseLayout>

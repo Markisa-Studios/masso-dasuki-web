@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://massodasuki.com/sitemap-index.xml

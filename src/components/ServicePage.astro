@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from './CtaBand.astro';
+import type { Service } from '../config/services';
+import { SERVICES, ENGAGEMENT_PROCESS, PRICING_DISCLAIMER, PRICING_FACTORS, startingPriceLabel } from '../config/services';
+import { serviceSchema } from '../config/seo';
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const related = SERVICES.filter((item) => item.slug !== service.slug).slice(0, 3);
+---
+
+<BaseLayout
+  title={service.seoTitle}
+  description={service.seoDescription}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services/' },
+    { name: service.name, path: `/services/${service.slug}/` },
+  ]}
+  schema={serviceSchema(service)}
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/services/">Services</a><span aria-hidden="true">/</span>
+        <span>{service.name}</span>
+      </nav>
+      <div class="eyebrow">Service {service.number} / {service.shortName}</div>
+      <h1>{service.name}<br /><span class="accent">{service.headline}</span></h1>
+      <p class="lead">{service.summary}</p>
+      <div class="page-hero__price">
+        <strong>{startingPriceLabel(service)}</strong>
+        <span>Entry point · Scoped individually</span>
+      </div>
+      <div class="btn-row" style="margin-top:32px">
+        <a class="btn btn--primary" href={`/contact/?service=${service.slug}`} data-magnetic="true">
+          Let’s Discuss Your Project <span class="btn__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="btn btn--secondary" href="/pricing/">View pricing approach <span class="btn__arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid--aside">
+      <div class="reveal">
+        <div class="eyebrow">Overview</div>
+        <h2 class="section-heading reveal-mask">Built for the problem,<br /><em>not the label.</em></h2>
+      </div>
+      <div class="prose reveal" style="--i: 1">
+        <p class="lead">{service.description}</p>
+        <p>{service.deliveryFocus}</p>
+        <div class="btn-row" style="margin-top:24px">
+          <a class="text-link" href={`/contact/?service=${service.slug}`}>Request a Consultation <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="section-rule reveal"></div></div>
+
+  <!-- Business problems -->
+  <section class="section">
+    <div class="container">
+      <div class="section-top reveal">
+        <div>
+          <div class="eyebrow">Business problems addressed</div>
+          <h2 class="section-heading reveal-mask">Where this service<br /><em>makes a difference.</em></h2>
+        </div>
+      </div>
+      <div class="grid grid--2 stagger">
+        {service.businessProblems.map((problem, index) => (
+          <article class="panel panel--subtle reveal" style={`--i: ${index}`}>
+            <span class="panel__index">0{index + 1}</span>
+            <p style="margin-top:14px;color:var(--text)">{problem}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Scope & deliverables -->
+  <section class="section section--bordered">
+    <div class="container grid grid--2">
+      <div class="reveal">
+        <div class="eyebrow">Service scope</div>
+        <h2 class="section-heading reveal-mask">What is covered.</h2>
+        <ul class="list-check" style="margin-top:28px">
+          {service.scope.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="panel reveal" style="--i: 1" data-spotlight>
+        <div class="eyebrow">Deliverables</div>
+        <h3 style="margin-top:16px;font-size:1.4rem">What you receive.</h3>
+        <ul class="list-check" style="margin-top:22px">
+          {service.deliverables.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technology & suitable profile -->
+  <section class="section section--bordered">
+    <div class="container grid grid--aside">
+      <div class="reveal">
+        <div class="eyebrow">Technology capabilities</div>
+        <h2 class="section-heading reveal-mask">Selected to fit<br /><em>your environment.</em></h2>
+        <p style="margin-top:18px">Specific tools are confirmed during discovery based on your existing systems, team capability and operational requirements.</p>
+        <div class="chips" style="margin-top:24px">
+          {service.technologyCapabilities.map((item) => <span class="chip">{item}</span>)}
+        </div>
+      </div>
+      <div class="panel panel--subtle reveal" style="--i: 1">
+        <div class="pricing-card__label">Suitable client profile</div>
+        <ul class="list-check">
+          {service.suitableFor.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="divider"></div>
+        <div class="pricing-card__label">Starting price</div>
+        <p class="price-tag price-tag--lg" style="margin-top:8px">{startingPriceLabel(service)}</p>
+        <p style="font-size:0.88rem;margin-top:8px">{PRICING_DISCLAIMER}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Engagement process -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-top reveal">
+        <div>
+          <div class="eyebrow">Project engagement process</div>
+          <h2 class="section-heading reveal-mask">A defined path from<br /><em>scope to handover.</em></h2>
+        </div>
+        <a class="text-link" href="/pricing/">Pricing principles <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="grid grid--3 stagger">
+        {ENGAGEMENT_PROCESS.map((step, index) => (
+          <article class="step reveal" style={`--i: ${index}`}>
+            <span class="step__num">{step.number}</span>
+            <h3>{step.title}</h3>
+            <p>{step.detail}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="panel panel--subtle reveal" style="margin-top:32px">
+        <div class="pricing-card__label">What determines the final quotation</div>
+        <div class="chips">
+          {PRICING_FACTORS.map((factor) => <span class="chip">{factor}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related services -->
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-top reveal">
+        <div>
+          <div class="eyebrow">Adjacent capabilities</div>
+          <h2 class="section-heading reveal-mask">Often part of<br /><em>the wider picture.</em></h2>
+        </div>
+        <a class="text-link" href="/services/">All services <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="grid grid--3 stagger">
+        {related.map((item, index) => (
+          <a class="panel panel--lift reveal" href={`/services/${item.slug}/`} style={`--i: ${index}`} data-spotlight>
+            <span class="panel__index">{item.number}</span>
+            <h3>{item.name}</h3>
+            <p>{item.summary}</p>
+            <div class="divider"></div>
+            <span class="price-tag">{startingPriceLabel(item)}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow={`${service.name} enquiry`}
+    title="Discuss your requirements."
+    body={`Starting from ${service.startingPrice.replace(/^From\s+/i, '')}. Every ${service.shortName.toLowerCase()} engagement is scoped individually — contact MASSODASUKI for a custom quotation.`}
+    secondaryLabel="Explore Services"
+  />
+</BaseLayout>
