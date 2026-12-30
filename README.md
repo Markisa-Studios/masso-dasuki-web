@@ -99,6 +99,7 @@ src/
 | `PUBLIC_SITE_URL` | Canonical domain for metadata, JSON-LD and sitemap (default `https://masso.markisa.app`) |
 | `PUBLIC_CONTACT_EMAIL` | Contact inbox for the form and structured data (default `masso@markisa.app`) |
 | `PUBLIC_LINKEDIN_URL` | LinkedIn profile URL |
+| `PUBLIC_MEDIUM_URL` | Medium profile URL (default `https://medium.com/@massodasuki`) |
 | `PUBLIC_WHATSAPP_NUMBER` | Optional; digits only, e.g. `60123456789` |
 | `PUBLIC_FORM_ENDPOINT` | Optional; POST endpoint for server-side form handling |
 

@@ -10,6 +10,10 @@ export interface SeoInput {
   noindex?: boolean;
 }
 
+const personProfiles = [site.linkedin?.href, site.medium?.href].filter(
+  (href): href is string => Boolean(href),
+);
+
 export interface SeoOutput {
   title: string;
   description: string;
@@ -78,7 +82,7 @@ export const personSchema = {
     'Java',
     'Spring Boot',
   ],
-  ...(site.linkedin ? { sameAs: [site.linkedin.href] } : {}),
+  ...(personProfiles.length ? { sameAs: personProfiles } : {}),
 };
 
 /** Business brand founded by Masso Dasuki. */

@@ -54,6 +54,15 @@ const p = lang === 'en' ? '/en' : '';
               </a>
             </>
           )}
+          {site.medium && (
+            <>
+              <div class="divider"></div>
+              <div class="pricing-card__label">{co.channels.medium}</div>
+              <a class="text-link" href={site.medium.href} target="_blank" rel="noopener noreferrer">
+                {co.channels.mediumLink} <span aria-hidden="true">↗</span>
+              </a>
+            </>
+          )}
           {site.whatsapp && (
             <>
               <div class="divider"></div>

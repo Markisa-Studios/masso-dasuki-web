@@ -183,6 +183,11 @@ const schemas = [
                 {t.footer.linkedinChip}
               </a>
             )}
+            {site.medium && (
+              <a class="chip" href={site.medium.href} target="_blank" rel="noopener noreferrer">
+                {t.footer.mediumChip}
+              </a>
+            )}
             {site.whatsapp && (
               <a class="chip" href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">
                 {t.footer.whatsappChip}

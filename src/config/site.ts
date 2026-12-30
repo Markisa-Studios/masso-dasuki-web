@@ -37,6 +37,7 @@ export interface SiteConfig {
   contactEmail: string;
   formEndpoint?: string;
   linkedin?: SocialChannel;
+  medium?: SocialChannel;
   whatsapp?: SocialChannel;
   studio: StudioConfig;
   nav: ReadonlyArray<{ label: string; labelEn: string; href: string }>;
@@ -54,11 +55,17 @@ const rawUrl =
 const contactEmail = (env.PUBLIC_CONTACT_EMAIL as string | undefined)?.trim() || 'masso@markisa.app';
 const linkedinUrl =
   (env.PUBLIC_LINKEDIN_URL as string | undefined)?.trim() || 'https://www.linkedin.com/in/massodasuki';
+const mediumUrl =
+  (env.PUBLIC_MEDIUM_URL as string | undefined)?.trim() || 'https://medium.com/@massodasuki';
 const whatsappNumber = (env.PUBLIC_WHATSAPP_NUMBER as string | undefined)?.replace(/[^\d]/g, '');
 
 /** Only render social channels that have been explicitly verified via environment config. */
 const linkedin: SocialChannel | undefined = linkedinUrl
   ? { label: 'LinkedIn', href: linkedinUrl }
+  : undefined;
+
+const medium: SocialChannel | undefined = mediumUrl
+  ? { label: 'Medium', href: mediumUrl, handle: '@massodasuki' }
   : undefined;
 
 const whatsapp: SocialChannel | undefined = whatsappNumber
@@ -85,6 +92,7 @@ export const site: SiteConfig = {
   contactEmail,
   formEndpoint: (env.PUBLIC_FORM_ENDPOINT as string | undefined)?.trim() || undefined,
   linkedin,
+  medium,
   whatsapp,
   studio: {
     name: 'Markisa Studio',

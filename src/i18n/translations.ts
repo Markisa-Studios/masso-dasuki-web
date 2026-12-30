@@ -32,6 +32,7 @@ const ms = {
     backTop: 'Kembali ke atas ↑',
     studioChip: 'Markisa Studio ↗',
     linkedinChip: 'LinkedIn ↗',
+    mediumChip: 'Medium ↗',
     whatsappChip: 'WhatsApp ↗',
   },
   hero: {
@@ -373,6 +374,8 @@ const ms = {
       email: 'E-mel',
       linkedin: 'LinkedIn',
       linkedinLink: 'Berhubung di LinkedIn',
+      medium: 'Medium',
+      mediumLink: 'Baca tulisan saya di Medium',
       whatsapp: 'WhatsApp',
     },
     business: {
@@ -410,6 +413,7 @@ const ms = {
     sectionEyebrow: 'Artikel',
     sectionHeadingHtml: 'Ringkas, fokus,<br /><em>bacaan praktikal.</em>',
     countLabel: 'catatan diterbitkan',
+    mediumLink: 'Ikuti di Medium',
     read: 'Baca artikel',
     cta: {
       eyebrow: 'Perbualan teknikal',
@@ -499,6 +503,7 @@ const en: typeof ms = {
     backTop: 'Back to top ↑',
     studioChip: 'Markisa Studio ↗',
     linkedinChip: 'LinkedIn ↗',
+    mediumChip: 'Medium ↗',
     whatsappChip: 'WhatsApp ↗',
   },
   hero: {
@@ -840,6 +845,8 @@ const en: typeof ms = {
       email: 'Email',
       linkedin: 'LinkedIn',
       linkedinLink: 'Connect on LinkedIn',
+      medium: 'Medium',
+      mediumLink: 'Read my writing on Medium',
       whatsapp: 'WhatsApp',
     },
     business: {
@@ -877,6 +884,7 @@ const en: typeof ms = {
     sectionEyebrow: 'Articles',
     sectionHeadingHtml: 'Short, focused,<br /><em>practical reading.</em>',
     countLabel: 'published notes',
+    mediumLink: 'Follow on Medium',
     read: 'Read article',
     cta: {
       eyebrow: 'Technical discussion',
