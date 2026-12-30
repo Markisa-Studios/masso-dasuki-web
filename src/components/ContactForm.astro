@@ -1,92 +1,67 @@
 ---
-import { SERVICES, ENTERPRISE } from '../config/services';
 import { site } from '../config/site';
+import { translations, type Lang } from '../i18n/translations';
 
-const requestedService = Astro.url.searchParams.get('service') ?? '';
-const validServices = new Set(SERVICES.map((service) => service.slug));
-const preselectedService = validServices.has(requestedService) ? requestedService : '';
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'ms' } = Astro.props;
+const t = translations[lang].contactForm;
 const formEndpoint = site.formEndpoint;
 ---
 
-<form id="project-enquiry" class="panel panel--subtle" data-enquiry-form novalidate>
+<form id="contact-message" class="panel panel--subtle" data-enquiry-form novalidate>
   <div class="form-grid">
     <div class="field">
-      <label for="name">Name <abbr title="Required">*</abbr></label>
-      <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder="Your full name" />
+      <label for="name">{t.name} <abbr title={t.required}>*</abbr></label>
+      <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder={t.namePlaceholder} />
     </div>
 
     <div class="field">
-      <label for="email">Business email <abbr title="Required">*</abbr></label>
-      <input id="email" name="email" type="email" autocomplete="email" required maxlength="180" placeholder="you@company.com" />
+      <label for="email">{t.email} <abbr title={t.required}>*</abbr></label>
+      <input id="email" name="email" type="email" autocomplete="email" required maxlength="180" placeholder={t.emailPlaceholder} />
     </div>
 
     <div class="field">
-      <label for="company">Company</label>
-      <input id="company" name="company" type="text" autocomplete="organization" maxlength="140" placeholder="Company or organisation" />
+      <label for="organization">{t.organization}</label>
+      <input id="organization" name="organization" type="text" autocomplete="organization" maxlength="140" placeholder={t.organizationPlaceholder} />
     </div>
 
     <div class="field">
-      <label for="service">Service required <abbr title="Required">*</abbr></label>
-      <select id="service" name="service" required>
-        <option value="">Select a service</option>
-        {SERVICES.map((service) => (
-          <option value={service.slug} selected={preselectedService === service.slug}>
-            {service.name} — {service.startingPrice}
-          </option>
-        ))}
-        <option value="enterprise">{ENTERPRISE.name} — {ENTERPRISE.priceLabel}</option>
-        <option value="unsure">Not sure yet — help me scope it</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label for="budget">Estimated project budget</label>
-      <select id="budget" name="budget">
-        <option value="Prefer to discuss">Prefer to discuss</option>
-        <option value="Entry point (from RM2,500)">Entry point (from RM2,500)</option>
-        <option value="RM5,000 – RM15,000">RM5,000 – RM15,000</option>
-        <option value="RM15,000 – RM40,000">RM15,000 – RM40,000</option>
-        <option value="Above RM40,000">Above RM40,000</option>
-      </select>
-      <span class="field__hint">Indicative guidance for scoping — not a price cap.</span>
-    </div>
-
-    <div class="field">
-      <label for="contactMethod">Preferred contact method</label>
-      <select id="contactMethod" name="contactMethod">
-        <option value="Email">Email</option>
-        {site.whatsapp && <option value="WhatsApp">WhatsApp ({site.whatsapp.handle})</option>}
+      <label for="topic">{t.topic} <abbr title={t.required}>*</abbr></label>
+      <select id="topic" name="topic" required>
+        <option value="">{t.topicPlaceholder}</option>
+        {t.topicOptions.map((option) => <option value={option}>{option}</option>)}
       </select>
     </div>
 
     <div class="field field--full">
-      <label for="description">Project description <abbr title="Required">*</abbr></label>
+      <label for="message">{t.message} <abbr title={t.required}>*</abbr></label>
       <textarea
-        id="description"
-        name="description"
+        id="message"
+        name="message"
         rows="6"
         required
         maxlength="4000"
-        placeholder="Describe the business problem, current systems, desired outcome, integrations and any relevant constraints or timeline."
+        placeholder={t.messagePlaceholder}
       ></textarea>
     </div>
   </div>
 
   <div class="btn-row" style="margin-top:24px">
     <button class="btn btn--primary" type="submit" data-magnetic="true">
-      Prepare project inquiry <span class="btn__arrow" aria-hidden="true">↗</span>
+      {t.submit} <span class="btn__arrow" aria-hidden="true">↗</span>
     </button>
     <span class="field__hint">
-      {formEndpoint
-        ? 'Submitted securely to the configured enquiry endpoint.'
-        : 'Opens a prefilled email draft in your email client. Nothing is stored on this website.'}
+      {formEndpoint ? t.endpointHint : t.mailtoHint}
     </span>
   </div>
 
   <div class="form-status" data-form-status role="status" aria-live="polite" hidden></div>
 </form>
 
-<script define:vars={{ CONTACT_EMAIL: site.contactEmail, FORM_ENDPOINT: formEndpoint ?? '' }}>
+<script define:vars={{ CONTACT_EMAIL: site.contactEmail, FORM_ENDPOINT: formEndpoint ?? '', CF: t }}>
   const form = document.querySelector('[data-enquiry-form]');
   const status = document.querySelector('[data-form-status]');
 
@@ -109,7 +84,7 @@ const formEndpoint = site.formEndpoint;
         const button = form.querySelector('button[type="submit"]');
         if (button) {
           button.disabled = true;
-          button.textContent = 'Sending enquiry…';
+          button.textContent = CF.sending;
         }
         try {
           const response = await fetch(FORM_ENDPOINT, {
@@ -119,28 +94,25 @@ const formEndpoint = site.formEndpoint;
           });
           if (!response.ok) throw new Error('Request failed');
           form.reset();
-          showStatus('Your enquiry has been received. MASSODASUKI will review the details and respond directly.');
+          showStatus(CF.success);
         } catch {
-          showStatus(
-            `The enquiry endpoint could not be reached. Please email ${CONTACT_EMAIL} directly with your project details.`,
-            true,
-          );
+          showStatus(CF.endpointError.replace('{email}', CONTACT_EMAIL), true);
         } finally {
           if (button) {
             button.disabled = false;
-            button.innerHTML = 'Prepare project inquiry <span class="btn__arrow" aria-hidden="true">↗</span>';
+            button.innerHTML = `${CF.submit} <span class="btn__arrow" aria-hidden="true">↗</span>`;
           }
         }
         return;
       }
 
-      const subject = encodeURIComponent(`Project inquiry — ${payload.service || 'General enquiry'}`);
+      const subject = encodeURIComponent(`${CF.subjectPrefix} — ${payload.topic || CF.defaultTopic}`);
       const body = encodeURIComponent(
         Object.entries(payload)
           .map(([key, value]) => `${key}: ${value || '—'}`)
           .join('\n'),
       );
-      showStatus('Opening your email application with a prefilled project enquiry…');
+      showStatus(CF.opening);
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     });
   }

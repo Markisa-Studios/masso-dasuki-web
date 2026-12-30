@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import Wordmark from '../components/Wordmark.astro';
 import { absoluteUrl, site } from '../config/site';
-import { buildSeo, breadcrumbSchema, personSchema, websiteSchema } from '../config/seo';
+import { buildSeo, breadcrumbSchema, organizationSchema, personSchema, websiteSchema } from '../config/seo';
+import { translations, type Lang } from '../i18n/translations';
 
 interface Props {
   title: string;
@@ -13,6 +14,7 @@ interface Props {
   noindex?: boolean;
   breadcrumbs?: ReadonlyArray<{ name: string; path: string }>;
   schema?: Record<string, unknown> | ReadonlyArray<Record<string, unknown>>;
+  lang?: Lang;
 }
 
 const {
@@ -24,7 +26,12 @@ const {
   noindex = false,
   breadcrumbs,
   schema,
+  lang = 'ms',
 } = Astro.props;
+
+const t = translations[lang];
+const prefix = lang === 'en' ? '/en' : '';
+const localize = (href: string) => (href.startsWith('/') ? `${prefix}${href}` : href);
 
 const canonical = absoluteUrl(Astro.url.pathname);
 const seo = buildSeo(
@@ -33,10 +40,17 @@ const seo = buildSeo(
 );
 
 const currentPath = Astro.url.pathname;
+const normalizedPath = (lang === 'en' ? currentPath.replace(/^\/en/, '') : currentPath) || '/';
 const isActive = (href: string) =>
-  href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(href);
+  href === '/' ? normalizedPath === '/' : normalizedPath === href || normalizedPath.startsWith(href);
+
+const msPath = normalizedPath;
+const enPath = normalizedPath === '/' ? '/en/' : `/en${normalizedPath}`;
+const alternateHref = lang === 'en' ? msPath : enPath;
+const homeHref = lang === 'en' ? '/en/' : '/';
 
 const schemas = [
+  organizationSchema,
   personSchema,
   websiteSchema,
   ...(breadcrumbs?.length ? [breadcrumbSchema(breadcrumbs)] : []),
@@ -45,7 +59,7 @@ const schemas = [
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -54,11 +68,15 @@ const schemas = [
   <title>{seo.title}</title>
   <meta name="description" content={seo.description} />
   <link rel="canonical" href={seo.canonical} />
+  <link rel="alternate" hreflang="ms" href={absoluteUrl(msPath)} />
+  <link rel="alternate" hreflang="en" href={absoluteUrl(enPath)} />
+  <link rel="alternate" hreflang="x-default" href={absoluteUrl(msPath)} />
   {seo.noindex && <meta name="robots" content="noindex, follow" />}
 
   <meta property="og:type" content={seo.ogType} />
   <meta property="og:site_name" content={site.name} />
-  <meta property="og:locale" content={site.locale} />
+  <meta property="og:locale" content={lang === 'ms' ? 'ms_MY' : 'en_MY'} />
+  <meta property="og:locale:alternate" content={lang === 'ms' ? 'en_MY' : 'ms_MY'} />
   <meta property="og:title" content={seo.ogTitle} />
   <meta property="og:description" content={seo.ogDescription} />
   <meta property="og:url" content={seo.canonical} />
@@ -86,25 +104,32 @@ const schemas = [
   ))}
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main">{t.skip}</a>
 
   <div class="nav-wrap" id="top">
     <div class="container nav">
-      <Wordmark />
+      <Wordmark label={t.nav.homeLabel} href={homeHref} />
 
-      <nav class="nav__links" aria-label="Main navigation">
+      <nav class="nav__links" aria-label={t.nav.mainNav}>
         {site.nav.map((item) => (
           <a
             class="nav__link"
-            href={item.href}
+            href={localize(item.href)}
             aria-current={isActive(item.href) ? 'page' : undefined}
-          >{item.label}</a>
+          >{lang === 'en' ? item.labelEn : item.label}</a>
         ))}
       </nav>
 
       <div class="nav__actions">
-        <a class="btn btn--primary nav__cta" href="/contact/" data-magnetic="true">
-          Let’s Discuss Your Project <span class="btn__arrow" aria-hidden="true">↗</span>
+        <a
+          class="lang-switch"
+          href={alternateHref}
+          hreflang={t.nav.switchLang}
+          lang={t.nav.switchLang}
+          aria-label={t.nav.switchAria}
+        >{t.nav.switchLabel}</a>
+        <a class="btn btn--primary nav__cta" href={localize('/contact/')} data-magnetic="true">
+          {t.nav.cta} <span class="btn__arrow" aria-hidden="true">↗</span>
         </a>
         <button
           class="nav__toggle"
@@ -112,22 +137,25 @@ const schemas = [
           data-nav-toggle
           aria-expanded="false"
           aria-controls="mobile-navigation"
-          aria-label="Open navigation menu"
+          aria-label={t.nav.openMenu}
+          data-label-open={t.nav.openMenu}
+          data-label-close={t.nav.closeMenu}
         >
           <span class="nav__toggle-bars" aria-hidden="true"><i></i><i></i></span>
         </button>
       </div>
     </div>
 
-    <nav class="nav__drawer" id="mobile-navigation" data-nav-drawer aria-label="Mobile navigation">
+    <nav class="nav__drawer" id="mobile-navigation" data-nav-drawer aria-label={t.nav.mobileNav}>
       <div class="container nav__drawer-inner">
         {site.nav.map((item) => (
-          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+          <a href={localize(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+            {lang === 'en' ? item.labelEn : item.label}
+          </a>
         ))}
-        <a href="/case-studies/">Case Studies</a>
-        <a href="/contact/">Contact</a>
-        <a class="btn btn--primary" href="/contact/">
-          Let’s Discuss Your Project <span class="btn__arrow" aria-hidden="true">↗</span>
+        <a href={localize('/contact/')}>{lang === 'en' ? 'Contact' : 'Hubungi'}</a>
+        <a class="btn btn--primary" href={localize('/contact/')}>
+          {t.nav.cta} <span class="btn__arrow" aria-hidden="true">↗</span>
         </a>
       </div>
     </nav>
@@ -139,43 +167,46 @@ const schemas = [
     <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
-          <Wordmark animated={false} />
-          <p>{site.promise}</p>
+          <Wordmark animated={false} label={t.nav.homeLabel} href={homeHref} />
+          <p>{t.footer.promise}</p>
           <p style="margin-top:20px">
             <a class="text-link" href={`mailto:${site.contactEmail}`}>
               {site.contactEmail} <span aria-hidden="true">↗</span>
             </a>
           </p>
-          {(site.linkedin || site.whatsapp) && (
-            <div class="chips" style="margin-top:18px">
-              {site.linkedin && (
-                <a class="chip" href={site.linkedin.href} target="_blank" rel="noopener noreferrer">
-                  LinkedIn ↗
-                </a>
-              )}
-              {site.whatsapp && (
-                <a class="chip" href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">
-                  WhatsApp ↗
-                </a>
-              )}
-            </div>
-          )}
+          <div class="chips" style="margin-top:18px">
+            <a class="chip" href={site.studio.url} target="_blank" rel="noopener noreferrer">
+              {t.footer.studioChip}
+            </a>
+            {site.linkedin && (
+              <a class="chip" href={site.linkedin.href} target="_blank" rel="noopener noreferrer">
+                {t.footer.linkedinChip}
+              </a>
+            )}
+            {site.whatsapp && (
+              <a class="chip" href={site.whatsapp.href} target="_blank" rel="noopener noreferrer">
+                {t.footer.whatsappChip}
+              </a>
+            )}
+          </div>
         </div>
 
         {site.footerNav.map((group) => (
           <div>
-            <div class="footer__heading">{group.heading}</div>
+            <div class="footer__heading">{lang === 'en' ? group.headingEn : group.heading}</div>
             <div class="footer__links">
-              {group.links.map((link) => <a href={link.href}>{link.label}</a>)}
+              {group.links.map((link) => (
+                <a href={localize(link.href)}>{lang === 'en' ? link.labelEn : link.label}</a>
+              ))}
             </div>
           </div>
         ))}
       </div>
 
       <div class="footer__bottom">
-        <span>© {new Date().getFullYear()} {site.name} · Independent Technology Consultant</span>
-        <span>Starting-from pricing · Every engagement scoped individually</span>
-        <a href="#top">Back to top ↑</a>
+        <span>© {new Date().getFullYear()} {site.name} · {lang === 'ms' ? site.tagline : 'Think. Research. Build.'}</span>
+        <span>{t.footer.bottomNote}</span>
+        <a href="#top">{t.footer.backTop}</a>
       </div>
     </div>
   </footer>

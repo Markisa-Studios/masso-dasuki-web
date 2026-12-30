@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ProfilePortrait from '../components/ProfilePortrait.astro';
+import { translations, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+const about = t.about;
+const p = lang === 'en' ? '/en' : '';
+const homeLabel = lang === 'en' ? 'Home' : 'Utama';
+const portraitAlt = lang === 'en' ? 'Portrait of Masso Dasuki' : 'Potret Masso Dasuki';
+---
+
+<BaseLayout
+  lang={lang}
+  title={about.title}
+  description={about.description}
+  breadcrumbs={[
+    { name: homeLabel, path: `${p}/` },
+    { name: about.eyebrow, path: `${p}/about/` },
+  ]}
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <div class="eyebrow">{about.eyebrow}</div>
+      <h1 set:html={about.headingHtml} />
+      <p class="lead">{about.lead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid grid--aside">
+      <div class="reveal">
+        <div class="eyebrow">{about.intro.eyebrow}</div>
+        <h2 class="section-heading reveal-mask" set:html={about.intro.headingHtml} />
+        <ProfilePortrait class="reveal" eager caption={about.intro.portraitCaption} alt={portraitAlt} />
+      </div>
+      <div class="prose reveal" style="--i: 1">
+        <p class="lead">{about.intro.paragraphs[0]}</p>
+        <p>{about.intro.paragraphs[1]}</p>
+        <p>{about.intro.paragraphs[2]}</p>
+        <p>{about.intro.paragraphs[3]}</p>
+        <div class="btn-row" style="margin-top:28px">
+          <a class="btn btn--secondary" href={`${p}/experience/`}>{about.intro.experienceLink} <span class="btn__arrow" aria-hidden="true">↗</span></a>
+          <a class="text-link" href={`${p}/studio/`}>{about.intro.studioLink} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="section-rule reveal"></div></div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-top reveal">
+        <div>
+          <div class="eyebrow">{about.background.eyebrow}</div>
+          <h2 class="section-heading reveal-mask" set:html={about.background.headingHtml} />
+          <p class="lead">{about.background.lead}</p>
+        </div>
+      </div>
+      <div class="grid grid--3 stagger">
+        {t.common.expertiseGroups.map((group, index) => (
+          <article class="panel panel--subtle reveal" style={`--i: ${index}`}>
+            <span class="panel__index">0{index + 1}</span>
+            <h3>{group.title}</h3>
+            <p>{group.note}</p>
+            <div class="divider"></div>
+            <div class="chips">
+              {group.items.map((item) => <span class="chip">{item}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-top reveal">
+        <div>
+          <div class="eyebrow">{about.philosophy.eyebrow}</div>
+          <h2 class="section-heading reveal-mask" set:html={about.philosophy.headingHtml} />
+        </div>
+      </div>
+      <div class="grid grid--2 stagger">
+        {t.common.principles.map((principle, index) => (
+          <article class="panel panel--lift reveal" style={`--i: ${index}`} data-spotlight>
+            <span class="step__num">{principle.number}</span>
+            <h3>{principle.title}</h3>
+            <p>{principle.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bordered">
+    <div class="container grid grid--aside">
+      <div class="reveal">
+        <div class="eyebrow">{about.positioning.eyebrow}</div>
+        <h2 class="section-heading reveal-mask" set:html={about.positioning.headingHtml} />
+      </div>
+      <div class="prose reveal" style="--i: 1">
+        <p class="lead">{about.positioning.paragraphs[0]}</p>
+        <p>{about.positioning.paragraphs[1]}</p>
+        <p>{about.positioning.paragraphs[2]}</p>
+        <div class="btn-row" style="margin-top:28px">
+          <a class="btn btn--secondary" href={`${p}/contact/`} data-magnetic="true">
+            {about.positioning.contact} <span class="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn--secondary" href={`${p}/writing/`}>{about.positioning.writing} <span class="btn__arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow={about.cta.eyebrow}
+    title={about.cta.title}
+    body={about.cta.body}
+    primaryLabel={t.cta.primaryLabel}
+    primaryHref={t.cta.primaryHref}
+    secondaryLabel={t.cta.secondaryLabel}
+    secondaryHref={t.cta.secondaryHref}
+  />
+</BaseLayout>

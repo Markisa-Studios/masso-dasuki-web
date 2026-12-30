@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects for legacy agency routes
+/services/* https://markisa.app 301
+/pricing/* /studio/ 301
+/case-studies/* /projects/ 301

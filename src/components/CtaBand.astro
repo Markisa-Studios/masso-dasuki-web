@@ -10,14 +10,16 @@ interface Props {
 }
 
 const {
-  eyebrow = 'Start a conversation',
-  title = 'Let’s discuss your project.',
-  body = 'Share the business problem, the systems involved and what a successful outcome looks like. Every engagement is scoped individually — no fixed ceilings, no generic packages.',
-  primaryLabel = 'Let’s Discuss Your Project',
+  eyebrow = 'Mari berbual',
+  title = 'Ada idea atau peluang untuk dibincangkan?',
+  body = 'Saya sentiasa terbuka untuk perbualan yang jujur tentang teknologi, AI, perniagaan dan idea yang boleh dibina bersama.',
+  primaryLabel = 'Hubungi Saya',
   primaryHref = '/contact/',
-  secondaryLabel = 'Explore Services',
-  secondaryHref = '/services/',
+  secondaryLabel = 'Lawati Markisa Studio',
+  secondaryHref = 'https://markisa.app',
 } = Astro.props;
+
+const isExternal = (href: string) => /^https?:\/\//.test(href);
 ---
 
 <section class="section section--tight">
@@ -30,10 +32,21 @@ const {
           <p>{body}</p>
         </div>
         <div class="btn-row">
-          <a class="btn btn--primary" href={primaryHref} data-magnetic="true">
+          <a
+            class="btn btn--primary"
+            href={primaryHref}
+            target={isExternal(primaryHref) ? '_blank' : undefined}
+            rel={isExternal(primaryHref) ? 'noopener noreferrer' : undefined}
+            data-magnetic="true"
+          >
             {primaryLabel} <span class="btn__arrow" aria-hidden="true">↗</span>
           </a>
-          <a class="btn btn--secondary" href={secondaryHref}>
+          <a
+            class="btn btn--secondary"
+            href={secondaryHref}
+            target={isExternal(secondaryHref) ? '_blank' : undefined}
+            rel={isExternal(secondaryHref) ? 'noopener noreferrer' : undefined}
+          >
             {secondaryLabel} <span class="btn__arrow" aria-hidden="true">↗</span>
           </a>
         </div>

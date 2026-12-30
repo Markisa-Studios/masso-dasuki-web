@@ -322,6 +322,29 @@ button, input, select, textarea { font: inherit; }
 
 .nav__actions { display: flex; align-items: center; gap: 12px; }
 .nav__cta { min-height: 40px; padding: 9px 16px; font-size: 0.82rem; }
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 40px;
+  padding: 0 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  background: rgba(10, 17, 13, 0.72);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+.lang-switch:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  background: rgba(217, 182, 108, 0.08);
+}
 
 .nav__toggle {
   display: none;

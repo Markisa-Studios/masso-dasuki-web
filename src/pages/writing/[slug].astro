@@ -1,8 +1,6 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import CtaBand from '../../components/CtaBand.astro';
+import ArticlePage from '../../views/ArticlePage.astro';
 import { ARTICLES, type Article } from '../../config/articles';
-import { articleSchema } from '../../config/seo';
 
 export function getStaticPaths() {
   return ARTICLES.map((article) => ({
@@ -18,73 +16,4 @@ interface Props {
 const { article } = Astro.props;
 ---
 
-<BaseLayout
-  title={`${article.title} | MASSODASUKI`}
-  description={article.description}
-  type="article"
-  publishedTime={article.datePublished}
-  breadcrumbs={[
-    { name: 'Home', path: '/' },
-    { name: 'Writing', path: '/writing/' },
-    { name: article.title, path: `/writing/${article.slug}/` },
-  ]}
-  schema={articleSchema({
-    headline: article.title,
-    description: article.description,
-    path: `/writing/${article.slug}/`,
-    datePublished: article.datePublished,
-  })}
->
-  <section class="page-hero">
-    <div class="container page-hero__inner">
-      <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a><span aria-hidden="true">/</span>
-        <a href="/writing/">Writing</a><span aria-hidden="true">/</span>
-        <span>{article.title}</span>
-      </nav>
-      <div class="eyebrow">{article.category} · <span class="eyebrow--plain">{article.readingTime}</span></div>
-      <h1>{article.title}</h1>
-      <p class="lead">{article.lead}</p>
-      <p class="mono dim" style="font-size:0.74rem;margin-top:24px">
-        Published <time datetime={article.datePublished}>{article.datePublished}</time>
-      </p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container grid grid--aside">
-      <aside class="reveal">
-        <div class="panel panel--subtle">
-          <div class="pricing-card__label">In this note</div>
-          <ol class="numbered-list" style="margin-top:16px">
-            {article.sections.map((section, index) => (
-              <li><span>0{index + 1}</span><div>{section.heading}</div></li>
-            ))}
-          </ol>
-          <div class="divider"></div>
-          <a class="text-link" href="/writing/">All writing <span aria-hidden="true">↗</span></a>
-        </div>
-      </aside>
-
-      <article class="prose reveal" style="--i: 1">
-        <p class="lead">{article.lead}</p>
-        {article.sections.map((section) => (
-          <>
-            <h2>{section.heading}</h2>
-            {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-          </>
-        ))}
-        <blockquote>{article.closingNote}</blockquote>
-        <div class="btn-row" style="margin-top:32px">
-          <a class="btn btn--secondary" href="/contact/">Discuss a related project <span class="btn__arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <CtaBand
-    eyebrow="Engineering support"
-    title="Turn principles into working systems."
-    body="MASSODASUKI helps businesses design, build and modernise the systems behind their operations. Every engagement starts with a direct conversation and an individually scoped proposal."
-  />
-</BaseLayout>
+<ArticlePage lang="ms" article={article} />

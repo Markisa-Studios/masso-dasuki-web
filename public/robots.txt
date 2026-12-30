@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://massodasuki.com/sitemap-index.xml
+Sitemap: https://masso.markisa.app/sitemap-index.xml

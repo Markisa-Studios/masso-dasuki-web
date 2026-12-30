@@ -1,15 +1,23 @@
 ---
+import { translations, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'ms' } = Astro.props;
+const t = translations[lang].hero;
+
 const signature = [
   ...'MASSO'.split('').map((letter) => ({ letter, dot: false })),
   { letter: '.', dot: true },
   ...'DASUKI'.split('').map((letter) => ({ letter, dot: false })),
 ];
 
-const headlineLines = [
-  { text: 'Intelligent software.', accent: false },
-  { text: 'Built for', accent: false },
-  { text: 'real operations.', accent: true },
-];
+const headlineLines = t.lines.map((text, index) => ({
+  text,
+  accent: index === t.lines.length - 1,
+}));
 ---
 
 <section class="hero" data-hero>
@@ -51,10 +59,10 @@ const headlineLines = [
   <div class="container hero__inner">
     <div class="hero__status hero-stagger" style="--i: 0">
       <span class="status-dot" aria-hidden="true"></span>
-      <span>Independent Technology Consultant · Malaysia &amp; Beyond</span>
+      <span>{t.status}</span>
     </div>
 
-    <div class="hero__signature hero-stagger" style="--i: 1" aria-label="MASSODASUKI">
+    <div class="hero__signature hero-stagger" style="--i: 1" aria-label={t.signatureAria}>
       {signature.map((part, index) => (
         <span
           class:list={['wordmark-letter', part.dot && 'wordmark__dot']}
@@ -75,31 +83,25 @@ const headlineLines = [
     </h1>
 
     <p class="hero__lead hero-stagger" style="--i: 3">
-      MASSODASUKI builds intelligent digital solutions that help businesses operate, modernise and scale — from dependable backends and API integrations to practical AI automation and custom business systems.
+      {t.lead}
     </p>
 
     <div class="btn-row hero__actions hero-stagger" style="--i: 4">
-      <a class="btn btn--primary" href="/contact/" data-magnetic="true">
-        Let’s Discuss Your Project <span class="btn__arrow" aria-hidden="true">↗</span>
+      <a class="btn btn--primary" href={lang === 'en' ? '/en/writing/' : '/writing/'} data-magnetic="true">
+        {t.primary} <span class="btn__arrow" aria-hidden="true">↗</span>
       </a>
-      <a class="btn btn--secondary" href="/services/" data-magnetic="true">
-        Explore Services <span class="btn__arrow" aria-hidden="true">↗</span>
+      <a class="btn btn--secondary" href={lang === 'en' ? '/en/about/' : '/about/'} data-magnetic="true">
+        {t.secondary} <span class="btn__arrow" aria-hidden="true">↗</span>
       </a>
     </div>
 
     <div class="hero__meta hero-stagger" style="--i: 5">
-      <div class="hero__meta-item">
-        <strong>Direct accountability</strong>
-        Independent consultant
-      </div>
-      <div class="hero__meta-item">
-        <strong>Six core services</strong>
-        Backend · AI · Systems · APIs
-      </div>
-      <div class="hero__meta-item">
-        <strong>Starting from RM2,500</strong>
-        Entry point · Scoped individually
-      </div>
+      {t.meta.map((item) => (
+        <div class="hero__meta-item">
+          <strong>{item.strong}</strong>
+          {item.text}
+        </div>
+      ))}
     </div>
   </div>
 

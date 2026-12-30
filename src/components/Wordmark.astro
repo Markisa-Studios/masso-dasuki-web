@@ -2,9 +2,11 @@
 interface Props {
   animated?: boolean;
   class?: string;
+  label?: string;
+  href?: string;
 }
 
-const { animated = true, class: className = '' } = Astro.props;
+const { animated = true, class: className = '', label = 'Laman Utama', href = '/' } = Astro.props;
 const parts = [
   ...'MASSO'.split('').map((letter) => ({ letter, dot: false })),
   { letter: '.', dot: true },
@@ -13,9 +15,9 @@ const parts = [
 ---
 
 <a
-  href="/"
+  href={href}
   class:list={['wordmark', className]}
-  aria-label="MASSODASUKI — Home"
+  aria-label={`Masso Dasuki — ${label}`}
   data-wordmark
 >
   {parts.map((part, index) => (

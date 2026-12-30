@@ -1,0 +1,165 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { translations, type Lang } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+const ex = t.experience;
+const p = lang === 'en' ? '/en' : '';
+
+const broaderTech = [
+  'Java',
+  'Spring Boot',
+  'Node.js',
+  'NestJS',
+  'TypeScript',
+  'JavaScript',
+  'React',
+  'Vue.js',
+  'Express.js',
+  'Laravel',
+  'PostgreSQL',
+  'MySQL',
+  'MongoDB',
+  'Redis',
+  'RabbitMQ',
+  'AWS',
+  'Alibaba Cloud',
+  'REST APIs',
+  'API Integration',
+  'System Integration',
+  'AI Integration',
+  'Workflow Automation',
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={ex.title}
+  description={ex.description}
+  breadcrumbs={[
+    { name: t.article.home, path: `${p}/` },
+    { name: ex.eyebrow, path: `${p}/experience/` },
+  ]}
+>
+  <section class="page-hero">
+    <div class="container page-hero__inner">
+      <div class="eyebrow">{ex.eyebrow}</div>
+      <h1 set:html={ex.headingHtml} />
+      <p class="lead">{ex.lead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-top reveal">
+        <div>
+          <div class="eyebrow">{ex.foundation.eyebrow}</div>
+          <h2 class="section-heading reveal-mask">{ex.foundation.heading}</h2>
+          <p class="lead">{ex.foundation.lead}</p>
+        </div>
+      </div>
+
+      <div class="grid grid--3 stagger">
+        {ex.foundation.cards.map((card, index) => (
+          <article class="panel panel--subtle reveal" style={`--i: ${index}`}>
+            <span class="panel__index">0{index + 1}</span>
+            <h3>{card.title}</h3>
+            <p>{card.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="section-rule reveal"></div></div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-top reveal">
+        <div>
+          <div class="eyebrow">{ex.capabilities.eyebrow}</div>
+          <h2 class="section-heading reveal-mask" set:html={ex.capabilities.headingHtml} />
+          <p class="lead">{ex.capabilities.lead}</p>
+        </div>
+      </div>
+
+      <div class="grid grid--3 stagger">
+        {t.common.expertiseGroups.map((group, index) => (
+          <article class="panel panel--lift reveal" style={`--i: ${index}`} data-spotlight>
+            <span class="panel__index">0{index + 1} / {ex.capabilities.domainLabel}</span>
+            <h3>{group.title}</h3>
+            <p>{group.note}</p>
+            <div class="divider"></div>
+            <div class="chips">
+              {group.items.map((item) => <span class="chip">{item}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="panel panel--subtle reveal" style="margin-top:22px">
+        <div class="pricing-card__label">{ex.capabilities.broaderLabel}</div>
+        <div class="chips">
+          {broaderTech.map((item) => <span class="chip">{item}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bordered">
+    <div class="container grid grid--aside">
+      <div class="reveal">
+        <div class="eyebrow">{ex.bridge.eyebrow}</div>
+        <h2 class="section-heading reveal-mask" set:html={ex.bridge.headingHtml} />
+      </div>
+      <div class="prose reveal" style="--i: 1">
+        <p class="lead">{ex.bridge.paragraph}</p>
+        <p>{ex.bridge.paragraph2}</p>
+        <div class="btn-row" style="margin-top:24px">
+          <a class="btn btn--secondary" href={`${p}/studio/`}>
+            {ex.bridge.studioLink} <span class="btn__arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href={`${p}/projects/`}>
+            {ex.bridge.projectsLink} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bordered">
+    <div class="container">
+      <div class="section-top reveal">
+        <div>
+          <div class="eyebrow">{ex.principles.eyebrow}</div>
+          <h2 class="section-heading reveal-mask" set:html={ex.principles.headingHtml} />
+        </div>
+      </div>
+      <div class="grid grid--2 stagger">
+        {t.common.principles.map((principle, index) => (
+          <article class="panel panel--lift reveal" style={`--i: ${index}`} data-spotlight>
+            <span class="step__num">{principle.number}</span>
+            <h3>{principle.title}</h3>
+            <p>{principle.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow={ex.cta.eyebrow}
+    title={ex.cta.title}
+    body={ex.cta.body}
+    primaryLabel={t.cta.primaryLabel}
+    primaryHref={t.cta.primaryHref}
+    secondaryLabel={t.cta.secondaryLabel}
+    secondaryHref={t.cta.secondaryHref}
+  />
+</BaseLayout>

@@ -1,6 +1,10 @@
 /**
  * Centralised brand, contact and navigation configuration.
  *
+ * Masso Dasuki is the personal brand. Markisa Studio is the separate business
+ * brand founded by Masso — this website is a personal platform, not an agency
+ * site. Business enquiries are directed to Markisa Studio.
+ *
  * Secrets and environment-specific values are read from `import.meta.env`
  * (see `.env.example`). Never hardcode API keys or unverified contact channels.
  */
@@ -11,9 +15,19 @@ export interface SocialChannel {
   handle?: string;
 }
 
+export interface StudioConfig {
+  name: string;
+  url: string;
+  positioning: string;
+  tagline: string;
+  focus: ReadonlyArray<string>;
+  focusMs: ReadonlyArray<string>;
+}
+
 export interface SiteConfig {
   name: string;
   legalName: string;
+  role: string;
   url: string;
   tagline: string;
   positioning: string;
@@ -24,13 +38,19 @@ export interface SiteConfig {
   formEndpoint?: string;
   linkedin?: SocialChannel;
   whatsapp?: SocialChannel;
-  nav: ReadonlyArray<{ label: string; href: string }>;
-  footerNav: ReadonlyArray<{ heading: string; links: ReadonlyArray<{ label: string; href: string }> }>;
+  studio: StudioConfig;
+  nav: ReadonlyArray<{ label: string; labelEn: string; href: string }>;
+  footerNav: ReadonlyArray<{
+    heading: string;
+    headingEn: string;
+    links: ReadonlyArray<{ label: string; labelEn: string; href: string }>;
+  }>;
 }
 
 const env = import.meta.env;
 
-const rawUrl = (env.PUBLIC_SITE_URL as string | undefined)?.replace(/\/$/, '') || 'https://massodasuki.com';
+const rawUrl =
+  (env.PUBLIC_SITE_URL as string | undefined)?.replace(/\/$/, '') || 'https://masso.markisa.app';
 const contactEmail = (env.PUBLIC_CONTACT_EMAIL as string | undefined)?.trim() || 'masso@markisa.app';
 const linkedinUrl =
   (env.PUBLIC_LINKEDIN_URL as string | undefined)?.trim() || 'https://www.linkedin.com/in/massodasuki';
@@ -50,48 +70,67 @@ const whatsapp: SocialChannel | undefined = whatsappNumber
   : undefined;
 
 export const site: SiteConfig = {
-  name: 'MASSODASUKI',
+  name: 'Masso Dasuki',
   legalName: 'Massolihen Dasuki',
+  role: 'Software Engineer · Entrepreneur · Technology Practitioner',
   url: rawUrl,
-  tagline: 'Building intelligent digital solutions.',
-  positioning: 'Independent Technology Consultant | Software Engineering | AI Automation | Business Systems',
-  promise: 'Building intelligent digital solutions that help businesses operate, modernise and scale.',
+  tagline: 'Berfikir. Menyelidik. Membina.',
+  positioning:
+    'A Malaysian software engineer and entrepreneur exploring how technology, AI and business can create meaningful value.',
+  promise:
+    'Ruang peribadi untuk idea, tulisan dan kerja-kerja membina teknologi yang memberi nilai bermakna.',
   description:
-    'MASSODASUKI is an independent technology consultancy led by Massolihen Dasuki — delivering backend engineering, AI automation, business systems, legacy modernisation, API integration and custom software for businesses in Malaysia and beyond.',
-  locale: 'en_MY',
+    'Masso Dasuki ialah jurutera perisian dan usahawan Malaysia yang meneroka bagaimana teknologi, AI dan perniagaan boleh membina nilai bermakna. Pengasas Markisa Studio.',
+  locale: 'ms_MY',
   contactEmail,
   formEndpoint: (env.PUBLIC_FORM_ENDPOINT as string | undefined)?.trim() || undefined,
   linkedin,
   whatsapp,
+  studio: {
+    name: 'Markisa Studio',
+    url: 'https://markisa.app',
+    positioning:
+      'An AI-powered technology studio helping businesses build smarter software, automate operations and scale with confidence.',
+    tagline: 'Build with AI. Scale with Confidence.',
+    focus: [
+      'Custom Software Development',
+      'AI Solutions & Integration',
+      'Business Process Automation',
+      'Digital Product Development',
+      'SaaS Products',
+    ],
+    focusMs: [
+      'Pembangunan Perisian Tersuai',
+      'Penyelesaian & Integrasi AI',
+      'Automasi Proses Perniagaan',
+      'Pembangunan Produk Digital',
+      'Produk SaaS',
+    ],
+  },
   nav: [
-    { label: 'About', href: '/about/' },
-    { label: 'Experience', href: '/experience/' },
-    { label: 'Services', href: '/services/' },
-    { label: 'Projects', href: '/projects/' },
-    { label: 'Pricing', href: '/pricing/' },
-    { label: 'Writing', href: '/writing/' },
+    { label: 'Tentang', labelEn: 'About', href: '/about/' },
+    { label: 'Pengalaman', labelEn: 'Experience', href: '/experience/' },
+    { label: 'Tulisan', labelEn: 'Writing', href: '/writing/' },
+    { label: 'Projek', labelEn: 'Projects', href: '/projects/' },
+    { label: 'Studio', labelEn: 'Studio', href: '/studio/' },
   ],
   footerNav: [
     {
-      heading: 'Capabilities',
+      heading: 'Laman',
+      headingEn: 'Pages',
       links: [
-        { label: 'Backend Engineering', href: '/services/backend-engineering/' },
-        { label: 'AI Automation', href: '/services/ai-automation/' },
-        { label: 'Business Systems', href: '/services/business-systems/' },
-        { label: 'Legacy Modernisation', href: '/services/legacy-modernisation/' },
-        { label: 'API & Integration', href: '/services/api-development-integration/' },
-        { label: 'Custom Software', href: '/services/custom-software-engineering/' },
+        { label: 'Tentang', labelEn: 'About', href: '/about/' },
+        { label: 'Pengalaman', labelEn: 'Experience', href: '/experience/' },
+        { label: 'Tulisan', labelEn: 'Writing', href: '/writing/' },
+        { label: 'Projek', labelEn: 'Projects', href: '/projects/' },
       ],
     },
     {
-      heading: 'Studio',
+      heading: 'Markisa Studio',
+      headingEn: 'Markisa Studio',
       links: [
-        { label: 'About', href: '/about/' },
-        { label: 'Experience', href: '/experience/' },
-        { label: 'Projects', href: '/projects/' },
-        { label: 'Case Studies', href: '/case-studies/' },
-        { label: 'Pricing', href: '/pricing/' },
-        { label: 'Writing', href: '/writing/' },
+        { label: 'Tentang Studio', labelEn: 'About the Studio', href: '/studio/' },
+        { label: 'markisa.app', labelEn: 'markisa.app', href: 'https://markisa.app' },
       ],
     },
   ],

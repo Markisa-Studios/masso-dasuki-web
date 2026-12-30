@@ -1,5 +1,5 @@
 /**
- * MASSODASUKI cinematic motion runtime.
+ * Masso Dasuki cinematic motion runtime.
  * Lightweight, dependency-free, progressive enhancement only:
  * all content remains visible and usable without JavaScript or with reduced motion.
  */
@@ -240,9 +240,12 @@ function initNav(): void {
   const drawer = document.querySelector<HTMLElement>('[data-nav-drawer]');
   if (!toggle || !drawer) return;
 
+  const labelOpen = toggle.dataset.labelOpen || 'Open navigation menu';
+  const labelClose = toggle.dataset.labelClose || 'Close navigation menu';
+
   const setOpen = (open: boolean) => {
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    toggle.setAttribute('aria-label', open ? labelClose : labelOpen);
     drawer.classList.toggle('is-open', open);
   };
 

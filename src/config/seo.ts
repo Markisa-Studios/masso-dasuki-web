@@ -1,5 +1,4 @@
 import { absoluteUrl, site } from './site';
-import type { Service } from './services';
 
 export interface SeoInput {
   title: string;
@@ -45,7 +44,7 @@ export function buildSeo(input: SeoInput, currentUrl: string): SeoOutput {
   };
 }
 
-/** Default organisation/person graph included on every page. */
+/** Personal profile graph for Masso Dasuki. */
 export const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -53,22 +52,27 @@ export const personSchema = {
   name: site.legalName,
   alternateName: site.name,
   url: site.url,
-  description: site.promise,
-  jobTitle: 'Independent Technology Consultant & Software Engineer',
+  image: absoluteUrl('/masso-dasuki.jpg'),
+  description: site.description,
+  jobTitle: 'Software Engineer, Technology Practitioner & Entrepreneur',
+  worksFor: { '@id': absoluteUrl('/#organization') },
+  founder: { '@id': absoluteUrl('/#organization') },
   email: `mailto:${site.contactEmail}`,
   address: {
     '@type': 'PostalAddress',
     addressCountry: 'MY',
   },
   knowsAbout: [
-    'Backend Engineering',
     'Software Engineering',
-    'REST API Development',
-    'API Integration',
+    'Artificial Intelligence',
     'AI Automation',
-    'Business Systems Development',
-    'Legacy System Modernisation',
-    'Custom Software Development',
+    'Backend Engineering',
+    'API Integration',
+    'Business Systems',
+    'Entrepreneurship',
+    'Digital Transformation',
+    'Product Development',
+    'SaaS',
     'PostgreSQL',
     'Node.js',
     'Java',
@@ -77,45 +81,30 @@ export const personSchema = {
   ...(site.linkedin ? { sameAs: [site.linkedin.href] } : {}),
 };
 
+/** Business brand founded by Masso Dasuki. */
+export const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': absoluteUrl('/#organization'),
+  name: site.studio.name,
+  url: site.studio.url,
+  description: site.studio.positioning,
+  slogan: site.studio.tagline,
+  founder: { '@id': absoluteUrl('/#person') },
+  ...(site.linkedin ? { sameAs: [site.linkedin.href] } : {}),
+};
+
 export const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   '@id': absoluteUrl('/#website'),
-  name: site.name,
+  name: `${site.name} — Personal Website`,
   url: site.url,
   description: site.description,
-  inLanguage: 'en',
+  inLanguage: ['ms', 'en'],
+  author: { '@id': absoluteUrl('/#person') },
   publisher: { '@id': absoluteUrl('/#person') },
 };
-
-/** Service schema with an explicit starting-from offer (no maximum price). */
-export function serviceSchema(service: Service) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: service.name,
-    description: service.description,
-    url: absoluteUrl(`/services/${service.slug}/`),
-    provider: { '@id': absoluteUrl('/#person') },
-    areaServed: [
-      { '@type': 'Country', name: 'Malaysia' },
-      { '@type': 'Place', name: 'Worldwide' },
-    ],
-    serviceType: service.name,
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'MYR',
-      priceSpecification: {
-        '@type': 'PriceSpecification',
-        priceCurrency: 'MYR',
-        minPrice: service.startingAmountMYR,
-      },
-      description: `${service.startingPrice} — entry-point price only; final quotation is scoped individually with no upper limit.`,
-      availability: 'https://schema.org/InStock',
-      url: absoluteUrl(`/services/${service.slug}/`),
-    },
-  };
-}
 
 export function breadcrumbSchema(items: ReadonlyArray<{ name: string; path: string }>) {
   return {
@@ -135,6 +124,7 @@ export function articleSchema(input: {
   description: string;
   path: string;
   datePublished: string;
+  inLanguage?: string;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -145,6 +135,6 @@ export function articleSchema(input: {
     datePublished: input.datePublished,
     author: { '@id': absoluteUrl('/#person') },
     publisher: { '@id': absoluteUrl('/#person') },
-    inLanguage: 'en',
+    inLanguage: input.inLanguage ?? 'ms',
   };
 }
