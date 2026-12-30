@@ -31,7 +31,7 @@ export interface SiteConfig {
 const env = import.meta.env;
 
 const rawUrl = (env.PUBLIC_SITE_URL as string | undefined)?.replace(/\/$/, '') || 'https://massodasuki.com';
-const contactEmail = (env.PUBLIC_CONTACT_EMAIL as string | undefined)?.trim() || 'hello@massodasuki.com';
+const contactEmail = (env.PUBLIC_CONTACT_EMAIL as string | undefined)?.trim() || 'masso@markisa.app';
 const linkedinUrl = (env.PUBLIC_LINKEDIN_URL as string | undefined)?.trim();
 const whatsappNumber = (env.PUBLIC_WHATSAPP_NUMBER as string | undefined)?.replace(/[^\d]/g, '');
 
