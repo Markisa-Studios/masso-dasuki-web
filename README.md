@@ -46,7 +46,7 @@ Bahasa Melayu is served at the root paths and English at `/en/` paths. Every pag
 | `/studio/` | `/en/studio/` | Introduction to Markisa Studio with outbound link to `markisa.app` |
 | `/contact/` | `/en/contact/` | Personal contact form and direct channels |
 
-Legacy agency routes (`/services`, `/pricing`, `/case-studies`) redirect to `/studio/`, `/projects/` or `https://markisa.app` via `astro.config.mjs` and `public/_redirects`.
+Legacy agency routes are 301-redirected in `public/_redirects`, the single source of truth for Cloudflare: `/services` and `/services/*` go to `https://markisa.app`, `/pricing` and `/pricing/*` to `/studio/`, and `/case-studies` and `/case-studies/*` to `/projects/`. Do not duplicate these in `astro.config.mjs`: the Cloudflare adapter appends Astro redirects to the same `_redirects` file, and paired `/path` + `/path/` rules are rejected as duplicates.
 
 ---
 

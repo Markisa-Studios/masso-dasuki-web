@@ -1,4 +1,19 @@
-# Cloudflare Pages redirects for legacy agency routes
+# Legacy agency routes, retired in the personal-brand rebuild.
+#
+# This file is the single source of truth for Cloudflare redirects.
+# Do NOT define both "/path" and "/path/" rules: Cloudflare treats trailing
+# slash variants as the same path and rejects the file with
+# "Duplicate rule for path". One exact rule covers the bare path; the splat
+# rule covers the trailing slash and every nested legacy URL.
+
+# Old service pages -> Markisa Studio business site
+/services https://markisa.app 301
 /services/* https://markisa.app 301
+
+# Old pricing page -> Studio overview
+/pricing /studio/ 301
 /pricing/* /studio/ 301
+
+# Old case-study pages -> Projects
+/case-studies /projects/ 301
 /case-studies/* /projects/ 301
