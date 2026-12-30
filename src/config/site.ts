@@ -32,7 +32,8 @@ const env = import.meta.env;
 
 const rawUrl = (env.PUBLIC_SITE_URL as string | undefined)?.replace(/\/$/, '') || 'https://massodasuki.com';
 const contactEmail = (env.PUBLIC_CONTACT_EMAIL as string | undefined)?.trim() || 'masso@markisa.app';
-const linkedinUrl = (env.PUBLIC_LINKEDIN_URL as string | undefined)?.trim();
+const linkedinUrl =
+  (env.PUBLIC_LINKEDIN_URL as string | undefined)?.trim() || 'https://www.linkedin.com/in/massodasuki';
 const whatsappNumber = (env.PUBLIC_WHATSAPP_NUMBER as string | undefined)?.replace(/[^\d]/g, '');
 
 /** Only render social channels that have been explicitly verified via environment config. */
